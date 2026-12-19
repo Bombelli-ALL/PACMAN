@@ -1,6 +1,5 @@
-
 {
-  "highscore_filename": "highscore.txt",
+  "highscore_filename": "real.txt",
   "level": [
     {
       "name": "Level 1",
