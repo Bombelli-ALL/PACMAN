@@ -54,5 +54,29 @@ class Maze:
 		        (0, self.height - 1),
 		        (self.width - 1, self.height - 1)]
 
-	def start_cells(self):
-		...
+	def start_cells(self) -> tuple[int, int]:
+		#had c f cx o cy kt3ni center since khassna n7sboh how lwel
+		cx, cy = self.width // 2, self.height // 2
+		# up: (cx, cy - d)
+		# down: (cx, cy + d)
+		# right: (cx + d, cy)
+		# left: (cx - d, cy)
+		try:
+			last_check = max(self.width, self.height)
+			for d in range(last_check):
+				if (0 <= cx < self.width and 0 <= cy - d < self.height):
+					if not self.is_blocked(cx, cy - d):
+						return (cx, cy - d)
+				if (0 <= cx < self.width and 0 <= cy + d < self.height):
+					if not self.is_blocked(cx, cy + d):
+						return (cx, cy + d)
+				if (0 <= cx + d < self.width and 0 <= cy < self.height):
+					if not self.is_blocked(cx + d, cy):
+						return (cx + d, cy)
+				if (0 <= cx - d < self.width and 0 <= cy < self.height):
+					if not self.is_blocked(cx - d, cy):
+						return (cx - d, cy)
+		except IndexError:
+			print("good practice osf hhhhhhhhh")
+			#andir return -1 -1 as a problem sign bach return type ib9a huwa
+		return (-12, -12)
