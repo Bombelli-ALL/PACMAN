@@ -1,3 +1,5 @@
+from pacman.engine.directions import all_keys, move_from
+
 class Maze:
 
 	def __init__(self, grid: list[list[int]]):
@@ -36,16 +38,9 @@ class Maze:
 
 	def neighbors(self, position: tuple[int, int]) -> list[tuple[int, int]]:
 		cell_neighbors = []
-		for direction in ["w", "d", "s", "a"]:
+		for direction in all_keys():
 			if self.move_check(position, direction):
-				if direction == "w":
-					cell_neighbors.append((position[0], position[1] - 1))
-				if direction == "d":
-					cell_neighbors.append((position[0] + 1, position[1]))
-				if direction == "s":
-					cell_neighbors.append((position[0], position[1] + 1))
-				if direction == "a":
-					cell_neighbors.append((position[0] - 1, position[1]))
+				cell_neighbors.append(move_from(position, direction))
 		return cell_neighbors
 
 
